@@ -29,3 +29,25 @@ __pycache__/
 
 # Compiled SLEIGH (scripts/sct bootstrap regenerates it from the .slaspec)
 /ghidra_zsp/data/languages/*.sla
+
+# Modern local history, private fonts, radio data and generated output
+/.local/
+*.CDI
+*.cdi
+*.spi
+*.bin
+*.rdt
+*.zip
+*.sample
+*.block
+*.rgb565
+*.wasm
+*.o
+*.log
+node_modules/
+/simulator/build/
+/simulator/test-artifacts/
+/simulator/Kitchen-878.html
+/simulator/firmware/SHA256SUMS
+/modern/src/type.h
+/modern/src/cjk.h

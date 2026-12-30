@@ -1,0 +1,28 @@
+.scenes{gap:9px}.scenes button{padding:10px 14px;min-width:0;border-radius:10px;gap:12px}.scenes svg{width:22px;height:22px}.scenes b{font-size:15px}.scenes small{font-size:12px;margin-top:1px}.scenes.subnav button{justify-content:space-between;gap:5px;padding:14px 13px;min-height:56px}.subnav small{white-space:normal;overflow-wrap:anywhere;text-align:right;font-size:14px;color:#b3ced9}.subnav b{flex-shrink:0}.subnav .enabled{color:var(--mint)}.subnav{max-height:400px;overflow-y:auto;scrollbar-width:thin}.empty{grid-column:1/-1;padding:23px;border:1px dashed var(--line);border-radius:9px}.label button{font-size:13px;padding:5px 11px}.label h2{font-size:21px}.label{margin-bottom:12px}.label [hidden],button[hidden]{display:none}#guide{margin-top:16px;padding-top:14px}#hint{margin:5px 0 10px}#readout{padding-top:10px}#stream{background:#0a171e;padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}#panel{min-width:0}#cfg{max-height:80vh;overflow-y:auto;padding:3px}#cfg .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#cfg .wide,.presets{grid-column:1/-1}#cfg input{margin:4px 0 0;font:16px/1.3 var(--latin)}#cfg label{color:#b2cad7;font-size:13px}#cfg label input{color:white}#cfg .presets{display:flex;gap:6px;flex-wrap:wrap}#cfg .presets button{padding:5px 7px;font:12px var(--latin);margin:0;color:var(--mint)}#cfg .buttons #write{color:var(--mint);background:#123d37}#err:empty{display:none}#cfg .buttons{margin-top:18px}dialog:has(#cfg){width:min(520px,95vw);max-width:95vw}
+@media(max-width:1000px){.scenes button{padding:9px;gap:7px}.scenes small{font-size:11px}.scenes.subnav button{padding:11px 9px}.scenes b{font-size:14px}.subnav small{font-size:13px}}@media(max-width:560px){.scenes button{padding:9px 7px}.subnav button{flex-direction:column;align-items:flex-start}.subnav small{text-align:left}.label h2{font-size:19px}.scenes.subnav{max-height:none}.scenes svg{width:17px}.scenes{gap:6px}.scenes b{font-size:13px}#cfg .fields{gap:10px}#cfg input{padding:9px 5px}dialog:has(#cfg){padding:14px}}
+
+/* Keyboard and integrated radio controls */
+.hardware,.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hardware{margin-top:11px;grid-template-columns:1.25fr 1.15fr .95fr}
+#radio .hardware button{min-height:34px;font-size:14px}
+#radio .hardware #ptt{background:linear-gradient(#7f4039,#522b2b);color:#ffe4dc;touch-action:none}
+#ptt small{color:#ffc3b6;font-weight:normal}
+#radio.onair .led{background:#ff8066;box-shadow:0 0 12px #ff695c}
+#radio.onair #ptt{background:#ec694f;color:#fff}#radio.locked #lock{color:#55edce}
+.pad{margin:10px 0 18px}.pad button{width:100%;padding:10px;font:21px var(--latin)}
+header{padding:18px 0}main{padding:24px 0;gap:clamp(25px,4vw,55px)}.dialrow{margin-top:15px}
+header,main,footer{max-width:1140px}
+.scenes:not(.subnav){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scenes:not(.subnav) button{padding:11px 10px;gap:10px;min-height:63px}
+.scenes:not(.subnav) button div{min-width:0}
+.scenes:not(.subnav) small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scenes:not(.subnav) svg{height:21px;width:21px}
+.scenes.subnav{max-height:384px}
+.scenes.subnav button{padding:11px 12px;min-height:50px}
+.scenes.subnav b{max-width:78%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.scenes.subnav small{min-width:0}
+#stream{max-height:144px;overflow:auto}
+dialog textarea,dialog select{min-width:0;max-width:100%;width:100%;background:#0b151d;border:1px solid #435764;border-radius:7px;padding:9px;color:white;font:inherit}
+@media(min-width:791px) and (max-width:1090px){.scenes:not(.subnav){grid-template-columns:repeat(2,minmax(0,1fr))}.scenes:not(.subnav) button{min-height:40px;padding:8px 12px}.scenes:not(.subnav) small{display:none}}
+@media(max-width:790px){.scenes:not(.subnav){grid-template-columns:repeat(2,minmax(0,1fr))}.scenes:not(.subnav) button{min-height:48px;padding:9px;gap:7px}.scenes.subnav{max-height:none}.scenes.subnav b{max-width:100%}#panel{display:flex;flex-direction:column}#guide{order:-1;margin-top:0;margin-bottom:18px}#radio .hardware button{font-size:13px}#ptt small{font-size:11px}.scenes:not(.subnav) svg{width:17px}#radio{padding-bottom:17px}main{padding:14px 0;gap:14px}}
+@media(max-width:370px){.scenes:not(.subnav) button{padding:7px 6px}#ptt small{display:none}}

@@ -1,0 +1,21 @@
+{
+  "name": "anytone878-kitchen-simulator",
+  "version": "0.1.0",
+  "description": "Source simulator for the AnyTone AT-D878UV II Modern 03 UI core",
+  "private": false,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "test:position": "node tests/position-test.cjs",
+    "test:ui": "node tests/verify-ui.cjs",
+    "test:browser": "node tests/check.cjs",
+    "test:browser:more": "node tests/more.cjs",
+    "test:browser:acceptance": "node tests/acceptance.cjs"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

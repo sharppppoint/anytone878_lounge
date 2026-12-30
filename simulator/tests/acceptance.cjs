@@ -1,0 +1,26 @@
+const {chromium}=require('playwright');
+const path=require('node:path'),{pathToFileURL}=require('node:url');
+const url=pathToFileURL(path.resolve(process.env.SIMULATOR_HTML||path.join(__dirname,'..','build','Kitchen-878.html'))).href;
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
+try{
+let p=await b.newPage({viewport:{width:1260,height:860}}),errors=[];p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});p.setDefaultTimeout(3500);
+const $=x=>p.locator(x),key=async(...ks)=>{for(let k of ks)await p.keyboard.press(k)},go=k=>$('[data-entry="'+k+'"]').first().click(),action=k=>p.locator('#actions button',{hasText:k}).first().click(),store=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('878-kitchen-sim-v2'))),label=()=>$('#lcd').getAttribute('aria-label'),list=()=>$('#navlist b').allTextContents(),main=async()=>{if(await $('#navhome').isVisible())await $('#navhome').click()},stream=()=>$('#stream').innerText();
+await p.goto(url);
+const assert=require('node:assert/strict'),snap=async name=>p.screenshot({path:path.join(process.env.SIMULATOR_ARTIFACT_DIR||path.join(__dirname,'..','build','test-artifacts'),'Kitchen-'+name+'.png'),fullPage:true}),wait=t=>p.waitForTimeout(t);
+const status=async x=>assert((await label()).includes(x),(await label())+' expected '+x);
+const tx=async()=>{await p.keyboard.down('Space');await status('模拟发射');await wait(180);await p.keyboard.up('Space');await status('待机')};
+const entry=async(k)=>p.locator('[data-entry="'+k+'"]').first().isVisible();
+assert.equal((await list()).length,17);await key('l','Enter');await status('待机');await key('l');await tx();
+await go('scanmenu');await go('scanLists');const ch0=(await store()).radios[0].ch;await go('京津冀');await go('用于此信道');assert.equal((await store()).radios[0].ch,ch0);assert.equal((await store()).listMap[ch0],1);await go('优先信道 1');await go('城市守听');await go('发射回退');await snap('Scan');await main();await go('settings');await go('chanset');await go('信道参数');let fields=$('#box input');await fields.nth(3).fill('7');await fields.nth(4).fill('1');await key('Enter');assert.equal((await store()).channelData[0].cc,7);await main();
+await go('recorder');await go('自动记录');await main();await key('Escape');await tx();assert((await store()).voiceLog.length);await go('recorder');await go('audioLog');await go('PTT');await go('回放');await wait(700);await main();
+await go('btmenu');await go('开启蓝牙');await go('搜索设备');await go('BT PTT 02');assert((await store()).btLink);await main();await go('sms');await go('写短信');await $('#box textarea').fill('Test');await $('#draft').click();await go('草稿箱');await go('Test');await go('编辑草稿');await $('#box form .buttons button').last().click();await go('N0TEST');assert.equal((await store()).mail[1][0].text,'Test');await main();
+await go('roam');await go('roamSites');await go('社区热点');assert.equal((await store()).radios[0].ch,2);await main();await go('moni');await go('监听模式');await go('双时隙');await go('匹配色码');await go('匹配组号');await go('模拟异组来电');await status('组呼接收');await key('Escape');await go('gpsmenu');await go('satellites');await go('gpsSky');assert.equal((await list()).length,8);await main();
+console.log('PASS channel/scan editing, PTT, lock, recording, BT, SMS, roaming, monitor and GPS');
+await go('aprs');await go('上报类型');await go('模拟 APRS');await go('上报间隔');await go('30 秒');await go('analog');await go('PTT 上报');await go('松开时');await key('Escape');await go('reception');await action('切换至 APRS 信道');await action('异常校验样例');assert(!(await store()).inbox.length);await go('报文校验');await action('异常校验样例');await status('报文详情');await key('ArrowUp');assert((await stream()).includes('WIDE'));await key('Escape');await go('allowlist');await go('添加呼号');await $('#box input').press('Enter');assert.equal((await store()).allow.length,2);await main();await key('Escape');await tx();assert.equal((await store()).events[0].name,'松开 PTT');
+await go('aprs');await go('aprsSMS');await go('写短信');await $('#box input').nth(1).fill('HELLO');await key('Enter');await wait(2100);assert.equal((await store()).letters[0].status,'模拟 ACK');await main();await go('tnc');await action('帧监视');await go('接收样例帧');await go('主机样例帧');await wait(950);let s=await store();assert.equal(s.kstats.rx,1);assert.equal(s.kstats.tx,1);await snap('TNC');await go('TNC Mode');await main();await go('aismenu');await go('AIS 1');await p.keyboard.down('Space');await status('待机');await p.keyboard.up('Space');await wait(4800);await status('报文详情');await key('ArrowUp');await snap('Track');await wait(6600);assert((await store()).inbox[0].named);await key('Escape');await action('离开 AIS');assert.equal((await store()).radios[(await store()).side].ch,6);
+console.log('PASS APRS messages, path, verification, TNC counters, AIS protection, name and return');
+await go('aprs');await go('txlog');await wait(550);await snap('Events');await main();await key('Escape');await wait(31700);s=await store();assert(s.events.some(m=>m.name==='定时上报'&&m.status==='模拟完成'));console.log('PASS automatic 30s beacon');
+assert.deepEqual(errors,[]);
+console.log('pageerrors',errors)
+}finally{await b.close()}
+})().catch(e=>{console.error(String(e.stack).slice(0,750));process.exit(1)})

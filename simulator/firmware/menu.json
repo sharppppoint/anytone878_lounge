@@ -1,0 +1,19 @@
+[
+ [1,"channels","信道","channel",-1,0],
+ [2,"zone","分区","zone",3,0],
+ [3,"groups","通话组","group",0,0],
+ [4,"contacts","联系人","person",0,0],
+ [5,"history","呼叫记录","clock",2,0],
+ [6,"gpsmenu","GPS 定位","gps",8,0],
+ [7,"aprs","APRS","aprs",11,0],
+ [8,"aismenu","AIS 船舶","ship",-1,0],
+ [9,"scanmenu","扫描","scan",4,0],
+ [10,"scope","瀑布频谱","wave",-1,0],
+ [11,"sms","短信","group",1,0],
+ [12,"roam","漫游","gps",5,1],
+ [13,"moni","数字监听","channel",9,1],
+ [14,"recorder","录音","clock",7,0],
+ [15,"btmenu","蓝牙","tnc",10,0],
+ [16,"settings","设置","set",6,0],
+ [17,"tnc","TNC Mode","tnc",-1,0]
+]
