@@ -1,3 +1,15 @@
+# AnyTone 878 Lounge
+
+Forked from [anytone878_kitchen](https://github.com/sharppppoint/anytone878_kitchen) · 原始上游 [madcamel/anytone878_kitchen](https://github.com/madcamel/anytone878_kitchen)
+
+**anytone878_lounge** 是原 `sharppppoint/anytone878_kitchen` 更名后的项目，面向 AT-D878UV II 开发双频待机界面、中英文菜单和浏览器模拟器。
+
+[项目说明](MODERN.md) · [开发进展](docs/modern/progress.md) · [后续计划](docs/modern/roadmap.md) · [构建与验证](docs/modern/build.md) · [模拟器手册](docs/modern/simulator.md)
+
+当前 V0.1.0 为源码预发布版。RC2 仅通过离线验证，尚未刷入手台。下方保留上游 Kitchen 的原始说明，Lounge 的构建步骤请参阅[本分支指南](docs/modern/build.md)。
+
+---
+
 # AnyTone AT-D878UV AI Firmware Kitchen
 
 **Add features to your AnyTone 878 by describing them in plain English.**  

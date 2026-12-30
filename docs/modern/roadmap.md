@@ -1,4 +1,4 @@
-# AnyTone 878 Kitchen Modern 后续路线图
+# AnyTone 878 Lounge Modern 后续路线图
 
 ## 开发原则
 

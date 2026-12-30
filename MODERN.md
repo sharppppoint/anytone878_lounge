@@ -1,4 +1,4 @@
-# AnyTone 878 Kitchen · Modern V0.1.0
+# AnyTone 878 Lounge · Modern V0.1.0
 
 面向 **AT-D878UV II / D878UV2、V100、V4.00** 的实验性界面分支。V0.1.0 收录 Modern 03 RC2 源码、浏览器模拟器与离线测试。**实机停在 RC1，RC2 尚未刷机验收。** 本版仅发布源码。
 

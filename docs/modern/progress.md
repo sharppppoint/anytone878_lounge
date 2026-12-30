@@ -1,4 +1,4 @@
-# AnyTone 878 Kitchen Modern V0.1.0 进度
+# AnyTone 878 Lounge Modern V0.1.0 进度
 
 ## 结论
 

@@ -7,8 +7,8 @@
 使用 Linux 或 WSL、Bash、`flock`、Python 3.10+、venv 和 Clang 14。验证环境为 Ubuntu、Python 3.13、Clang 14.0.6。确保 `clang --version` 显示 14.0.x。如系统只有 `clang-14`，可以把 `/usr/lib/llvm-14/bin` 放在 PATH 最前。固件对比检查依赖编译器输出，不建议跳过断言。
 
 ```bash
-git clone --branch modern https://github.com/sharppppoint/anytone878_kitchen.git
-cd anytone878_kitchen
+git clone --branch modern https://github.com/sharppppoint/anytone878_lounge.git
+cd anytone878_lounge
 git switch --detach V0.1.0  # 仅复现该版本时执行
 bash scripts/setup_venv.sh
 .venv/bin/python -m pip install Pillow

@@ -1,4 +1,4 @@
-# AnyTone 878 Kitchen simulator (Modern 03)
+# AnyTone 878 Lounge simulator (Modern 03)
 
 This directory is the portable source for the Modern 03 simulator UI.  It is
 an offline browser simulation only: it does not open a serial/USB device, send
